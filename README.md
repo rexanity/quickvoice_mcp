@@ -56,7 +56,7 @@ hermes mcp add quickvoice --url https://api.quickvoice.app/mcp --auth oauth
   - Preview and confirm before every call
   - Credit cards & SSNs blocked from AI prompts
   - **Warm phone bridge:** dials you into the live call for card/deposit or voice authorization, pauses recording, and steps off
-  - **Mid-call whisper & 1-tap kill switch** from chat or [beta.quickvoice.app](https://beta.quickvoice.app)
+  - **Mid-call whisper & 1-tap kill switch** from chat or [my.quickvoice.app](https://my.quickvoice.app)
 
 ## Pricing
 
