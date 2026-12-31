@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-09-29/server.schema.json",
+  "name": "app.quickvoice/phone-line",
+  "title": "QuickVoice",
+  "description": "Give your AI a phone line: answer calls 24/7, book, and place calls with holds, IVR & live handoff.",
+  "version": "1.0.0",
+  "websiteUrl": "https://www.quickvoice.app",
+  "repository": {
+    "url": "https://github.com/rexanity/quickvoice_mcp",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://api.quickvoice.app/mcp"
+    }
+  ]
+}

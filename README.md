@@ -1,212 +1,87 @@
-![Image](https://github.com/user-attachments/assets/5948811b-0265-4e48-809a-7dca01839905)
+# QuickVoice MCP: Your AI Assistant Gets a Phone Line
 
-[![Python](https://img.shields.io/badge/Python-3.8+-blue.svg?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
-[![Docker](https://img.shields.io/badge/Docker-Available-blue.svg?style=for-the-badge&logo=docker&logoColor=white)](https://hub.docker.com/r/rexanity/quickvoice-mcp)
+Remote MCP server (`https://api.quickvoice.app/mcp`) that lets **Claude, Gemini, ChatGPT, Meta Muse, Cursor, VS Code, Codex, and any MCP agent** place real-world phone calls and answer calls 24/7 with live human-in-the-loop safety.
 
-# QuickVoice MCP
+**No Docker. No local server. No API keys.** Connect in 1 click over Streamable HTTP + OAuth 2.1.
 
-A MCP server to communicate with QuickVoice AI Voice agents.
+- **Try free:** [quickvoice.app](https://www.quickvoice.app/?utm_source=github&utm_medium=organic&utm_campaign=quickvoice_mcp_readme) (`$0` / 14-day trial, 15 min US/CA, no card required)
+- **Remote MCP URL:** `https://api.quickvoice.app/mcp`
+- **Agent Instructions:** [quickvoice.app/instructions.md](https://www.quickvoice.app/instructions.md)
 
-## 🚀 Quickstart
+---
 
-1. Get your QuickVoice API credentials (agent ID and API key)
-2. Set up Claude Desktop with QuickVoice MCP
-3. Start making AI phone calls with natural language prompts
+## 1-Click Connect
 
-## QuickVoice.app Web Interface
+| Client | Install |
+|---|---|
+| **Claude & Claude Duet** *(all plans incl. Free)* | [Add QuickVoice Connector in 1 Click](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=QuickVoice&connectorUrl=https%3A%2F%2Fapi.quickvoice.app%2Fmcp) |
+| **Cursor** | [Install in Cursor](cursor://anysphere.cursor-deeplink/mcp/install?name=quickvoice&config=eyJ1cmwiOiJodHRwczovL2FwaS5xdWlja3ZvaWNlLmFwcC9tY3AifQ==) |
+| **VS Code** | [Install in VS Code](vscode:mcp/install?name=quickvoice&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fapi.quickvoice.app%2Fmcp%22%7D) |
+| **Gemini & Gemini Agents** | Open [gemini.google.com/customize/connectors](https://gemini.google.com/customize/connectors) → add `https://api.quickvoice.app/mcp` (OAuth) → invoke `@QuickVoice` |
+| **ChatGPT & ChatGPT Dots** | Open `chatgpt.com/plugins` → **Add custom MCP server** → `https://api.quickvoice.app/mcp` (OAuth 2.1) |
+| **Meta Muse** | Ask Muse to add a Custom Connector (`streamable HTTP`, `https://api.quickvoice.app/mcp`, OAuth) |
 
-### Accessing the Dashboard
-1. Go to [quickvoice.app](https://quickvoice.app) and sign in with your credentials
-2. Navigate to the Dashboard to view your agent status, call history, and credit usage
-3. Access the Settings page to manage your API keys and agent configuration
-
-### Managing Your Agent
-- **Create/Edit Agent**: Configure your agent's voice, behavior, and response patterns
-- **Conversation History**: Review past calls and analyze conversation transcripts
-- **Analytics**: Track call performance metrics and user engagement
-
-### Getting API Credentials
-1. Go to Settings > API
-2. Generate a new API key if you don't have one
-3. Copy your Agent ID and API Key to use with the MCP integration
-
-## 📱 Using with Claude Desktop
-
-### Claude Desktop Setup
-
-1. Open Claude Desktop
-2. Go to Settings > Developer > Edit Config
-3. Add the following to your `claude_desktop_config.json`:
-
-```json
-{
-  "mcpServers": {
-    "QuickVoice": {
-      "command": "docker",
-      "args": [
-        "run",
-        "-i",
-        "--rm",
-        "-e",
-        "QUICKVOICE_AGENT_ID",
-        "-e",
-        "QUICKVOICE_API_KEY",
-        "rexanity/quickvoice-mcp"
-      ],
-      "env": {
-        "QUICKVOICE_AGENT_ID": "your-agent-id",
-        "QUICKVOICE_API_KEY": "your-api-key"
-      }
-    }
-  }
-}
-```
-
-### Example Prompts
-
-Try asking Claude:
-
-- "Call 555-123-4567 and schedule an appointment for tomorrow at 2pm"
-- "Call my customer to follow up on their order status"
-- "Make a call to check if a restaurant has availability for dinner tonight"
-- "Call this number and ask about their business hours"
-
-<img width="856" alt="Image" src="https://github.com/user-attachments/assets/c88fadd4-5789-43d9-8203-1118f45f0b49" />
-
-⚠️ **Note**: Using QuickVoice will consume API credits based on your account's billing terms.
-
-For detailed instructions on integrating QuickVoice with Claude Desktop, see [CLAUDE_DESKTOP.md](CLAUDE_DESKTOP.md).
-
-## Installation Options
-
-### Docker (Recommended)
-
+### 1-Command CLI Clients
 ```bash
-# Pull the Docker image
-docker pull rexanity/quickvoice-mcp
+# Claude Code
+claude mcp add --transport http quickvoice https://api.quickvoice.app/mcp
 
-# Run the container
-docker run -e QUICKVOICE_AGENT_ID="your-agent-id" -e QUICKVOICE_API_KEY="your-api-key" rexanity/quickvoice-mcp
+# Codex
+codex mcp add quickvoice --url https://api.quickvoice.app/mcp && codex mcp login quickvoice
+
+# OpenClaw
+openclaw mcp add quickvoice --url https://api.quickvoice.app/mcp --transport streamable-http && openclaw mcp login quickvoice
+
+# Hermes Agent
+hermes mcp add quickvoice --url https://api.quickvoice.app/mcp --auth oauth
 ```
 
-### Using Pip
+---
 
-```bash
-pip install -e .
-python -m src.server
-```
+## Try These Prompts Right After Connecting
 
-## Available Features
+- *"Call my dentist and ask for the earliest Tuesday morning cleaning."*
+- *"Call this Tokyo restaurant in polite Japanese and book 2 seats at 7:30pm."*
+- *"Call airline support, navigate the phone tree, wait on hold, and warm-bridge me onto the live call when a human picks up."*
 
-- **Initiate Call Tool**: Make outbound calls using QuickVoice AI agents
-  - Calls a phone number with specific context and instructions
-  - Includes automatic retry logic for API calls
+---
 
-## Configuration
+## What It Handles
 
-You can configure your QuickVoice API credentials in one of the following ways:
+- **Real outbound calls + 24/7 inbound answering** on one line.
+- **18 native languages & 28 countries live** (+16 EU/EEA soon): ask in English, call in local Japanese/Korean/Spanish/French/German/Mandarin/etc., get your summary back in English.
+- **IVR menus & 2-hour hold queues:** presses keypad digits (`press_dtmf`) and waits quietly on hold without dropping early.
+- **Two-way MCP tool use mid-call:** books directly into Cal.com / Calendly and updates CRM, Slack, or Notion while on the call.
+- **Live Human-in-the-Loop (HITL) controls:**
+  - Preview and confirm before every call
+  - Credit cards & SSNs blocked from AI prompts
+  - **Warm phone bridge:** dials you into the live call for card/deposit or voice authorization, pauses recording, and steps off
+  - **Mid-call whisper & 1-tap kill switch** from chat or [beta.quickvoice.app](https://beta.quickvoice.app)
 
-### 1. Environment Variables
+## Pricing
 
-Set the following environment variables:
+- **Free Trial:** `$0` / 14 days, no card, 15 min on shared US/CA test line
+- **Pay-As-You-Go Outbound:** `$4.99` / 30 min or `$14.99` / 100 min (no subscription; unlocks 28 countries, 2-hour holds, outbound recordings)
+- **Dedicated US Line:** `$9.99/mo` or `$99/yr` (50 rollover min/mo, 24/7 inbound answering + booking)
+- **Unanswered or busy outbound calls:** Always `$0` (never billed)
 
-```bash
-export QUICKVOICE_AGENT_ID="your-agent-id"
-export QUICKVOICE_API_KEY="your-api-key"
-export QUICKVOICE_API_ENDPOINT="http://your-api-endpoint" # Optional, defaults to http://localhost:8000
-export LOG_LEVEL="INFO" # Optional, defaults to INFO
-```
+*(International calls use `2x` / `3x` minute multipliers by country. See [quickvoice.app/pricing](https://www.quickvoice.app/pricing?utm_source=github&utm_medium=organic&utm_campaign=quickvoice_mcp_readme).)*
 
-### 2. MCP Config File
+---
 
-Create an MCP config file by copying the example:
+## Links & Guides
 
-```bash
-cp mcp_config.json.example ~/.config/mcp/config.json
-```
+- [QuickVoice Homepage](https://www.quickvoice.app/?utm_source=github&utm_medium=organic&utm_campaign=quickvoice_mcp_readme)
+- [Give Claude a Phone Line](https://www.quickvoice.app/claude-phone-line)
+- [Give Gemini a Phone Line](https://www.quickvoice.app/gemini-phone-line)
+- [Give ChatGPT a Phone Line](https://www.quickvoice.app/chatgpt-phone-line)
+- [Give Meta Muse a Phone Line](https://www.quickvoice.app/muse-phone-line)
+- [International AI Calling Directory (28 Countries)](https://www.quickvoice.app/international-calling)
+- [Full LLM Reference (`llms-full.txt`)](https://www.quickvoice.app/llms-full.txt)
 
-Then update the values in the config file:
+<details>
+<summary>Legacy v0 local / Docker stdio wrapper (deprecated)</summary>
 
-```json
-{
-  "mcpServers": {
-    "QuickVoice": {
-      "command": "docker",
-      "args": [
-        "run",
-        "-i",
-        "--rm",
-        "-e",
-        "QUICKVOICE_AGENT_ID",
-        "-e",
-        "QUICKVOICE_API_KEY",
-        "rexanity/quickvoice-mcp"
-      ],
-      "env": {
-        "QUICKVOICE_AGENT_ID": "your-agent-id",
-        "QUICKVOICE_API_KEY": "your-api-key"
-      }
-    }
-  }
-}
-```
+Earlier versions of this repository wrapped an older API-key stdio bridge via Docker. That setup is deprecated. Use the 1-click remote MCP server at `https://api.quickvoice.app/mcp` above (OAuth 2.1, zero API keys, zero local container).
 
-## Usage Examples
-
-### Initiating a Call
-
-```python
-response = initiate_call(
-    phone_number="1234567890",
-    context="Customer information and relevant details",
-    instruction="Ask about their dinner plans"
-)
-```
-
-## 🔧 Development
-
-### Poetry Setup
-
-```bash
-# Install Poetry if you don't have it
-curl -sSL https://install.python-poetry.org | python3 -
-
-# Install dependencies
-poetry install
-
-# Activate the virtual environment
-poetry shell
-
-# Run the server in development mode
-poetry run python -m src.server
-```
-
-### Docker Development
-
-```bash
-# Build the development image locally
-docker build -t quickvoice-mcp-dev --target development .
-
-# Run with mounted source code for live reloading
-docker run -v $(pwd):/app -e QUICKVOICE_AGENT_ID="your-agent-id" -e QUICKVOICE_API_KEY="your-api-key" -e QUICKVOICE_API_ENDPOINT="http://host.docker.internal:8000" quickvoice-mcp-dev
-```
-
-> Note: While the `:latest` tag is implied when no tag is specified, using explicit tags (like `:dev` or `:1.0.0`) is recommended for production environments to ensure version stability.
-
-## 🔍 Troubleshooting
-
-### Log Locations
-- **macOS**: `~/Library/Logs/Claude/mcp-server-quickvoice.log`
-- **Windows**: `%APPDATA%\Claude\logs\mcp-server-quickvoice.log`
-
-### Common Issues
-
-#### API Connection Errors
-- Verify your API credentials are correct
-- Check that your API endpoint is reachable from your environment
-- For Docker: ensure `host.docker.internal` is used for local development
-
-#### Call Not Initiating
-- Confirm the phone number format is correct (include country code if necessary)
-- Ensure your QuickVoice account has sufficient credits
-- Check the API response for specific error messages
+</details>
